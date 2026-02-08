@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Real Estate Management System</title>
+    <link rel="stylesheet" href="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\CSS\style.css">
+    <link rel="stylesheet" href="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\CSS\dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-building"></i> RealEstatePro
+                </div>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="pages/properties/list.html"><i class="fas fa-building"></i> Properties</a></li>
+                        <li><a href="pages/leases/list.html"><i class="fas fa-file-contract"></i> Leases</a></li>
+                        <li><a href="pages/payments/list.html"><i class="fas fa-money-bill-wave"></i> Payments</a></li>
+                        <li><a href="pages/maintenance/list.html"><i class="fas fa-tools"></i> Maintenance</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-info">Loading...</span>
+                    <div class="dropdown">
+                        <button class="btn btn-sm" style="position: relative;">
+                            <i class="fas fa-user-circle"></i>
+                            <i class="fas fa-caret-down" style="margin-left: 0.5rem;"></i>
+                        </button>
+                        <div class="dropdown-menu" style="display: none; position: absolute; background: white; box-shadow: 0 3px 10px rgba(0,0,0,0.2); border-radius: 5px; min-width: 150px; z-index: 1000; right: 0;">
+                            <a href="profile.html" class="dropdown-item" style="display: block; padding: 0.75rem 1rem; color: #333; text-decoration: none;">Profile</a>
+                            <a href="settings.html" class="dropdown-item" style="display: block; padding: 0.75rem 1rem; color: #333; text-decoration: none;">Settings</a>
+                            <hr style="margin: 0;">
+                            <a href="#" id="logoutBtn" class="dropdown-item" style="display: block; padding: 0.75rem 1rem; color: #e74c3c; text-decoration: none;">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile" style="padding: 1.5rem; text-align: center; border-bottom: 1px solid #34495e;">
+                <div style="width: 80px; height: 80px; background: #34495e; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #7f8c8d;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="user-name" style="color: white; margin-bottom: 0.25rem;">Loading...</h3>
+                <span class="user-role badge" style="background: #3498db; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">Loading...</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="pages/properties/list.html"><i class="fas fa-building"></i> Properties</a></li>
+                    <li><a href="pages/tenants/list.html"><i class="fas fa-users"></i> Tenants</a></li>
+                    <li><a href="pages/leases/list.html"><i class="fas fa-file-contract"></i> Leases</a></li>
+                    <li><a href="pages/payments/list.html"><i class="fas fa-money-bill-wave"></i> Payments</a></li>
+                    <li><a href="pages/maintenance/list.html"><i class="fas fa-tools"></i> Maintenance</a></li>
+                    <li><a href="pages/reports/list.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div>
+                    <h1 id="welcomeMessage" class="dashboard-title">Dashboard</h1>
+                    <p style="color: #7f8c8d; margin-top: 0.5rem;">Overview of your real estate management</p>
+                </div>
+                <div class="quick-actions">
+                    <a href="pages/properties/add.html" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add Property
+                    </a>
+                    <a href="pages/payments/add.html" class="btn btn-success">
+                        <i class="fas fa-money-bill-wave"></i> Record Payment
+                    </a>
+                    <a href="pages/leases/add.html" class="btn">
+                        <i class="fas fa-file-contract"></i> New Lease
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <!-- Total Properties -->
+                <div class="stat-card">
+                    <h3>Total Properties</h3>
+                    <div class="value" id="totalProperties">0</div>
+                    <div style="color: #7f8c8d; font-size: 0.9rem; margin-top: 0.5rem;">
+                        <span id="availableProperties">0</span> available
+                    </div>
+                </div>
+                
+                <!-- Active Leases -->
+                <div class="stat-card">
+                    <h3>Active Leases</h3>
+                    <div class="value" id="rentedProperties">0</div>
+                    <div style="color: #7f8c8d; font-size: 0.9rem; margin-top: 0.5rem;">
+                        <span id="expiringLeasesCount">0</span> expiring soon
+                    </div>
+                </div>
+                
+                <!-- Monthly Revenue -->
+                <div class="stat-card">
+                    <h3>Monthly Revenue</h3>
+                    <div class="value" id="totalMonthlyRent">Tsh0</div>
+                    <div style="color: #7f8c8d; font-size: 0.9rem; margin-top: 0.5rem;">
+                        <span id="totalPaid">Tsh0</span> received
+                    </div>
+                </div>
+                
+                <!-- Pending Maintenance -->
+                <div class="stat-card">
+                    <h3>Maintenance</h3>
+                    <div class="value" id="totalMaintenanceRequests">0</div>
+                    <div style="color: #7f8c8d; font-size: 0.9rem; margin-top: 0.5rem;">
+                        <span id="pendingMaintenanceRequests">0</span> pending
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Recent Activity -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <!-- Monthly Chart -->
+                <div class="chart-container">
+                    <h3 class="chart-title">Monthly Payments</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="chart-container">
+                    <h3 class="chart-title">Quick Stats</h3>
+                    <div class="summary-cards" style="grid-template-columns: 1fr;">
+                        <div class="summary-card">
+                            <div class="icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="number" id="totalPaidAmount">Tsh 0</div>
+                            <div class="label">Total Received</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="number" id="totalPendingAmount">Tsh 0</div>
+                            <div class="label">Pending Payments</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="number" id="totalOverdueAmount">Tsh 0</div>
+                            <div class="label">Overdue Payments</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Alerts -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <!-- Recent Activity -->
+                <div class="chart-container">
+                    <h3 class="chart-title">Recent Activity</h3>
+                    <div class="activity-list" id="recentActivity">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-sync fa-spin"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Loading activity...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alerts & Notifications -->
+                <div class="chart-container">
+                    <h3 class="chart-title">Alerts & Notifications</h3>
+                    <div class="activity-list">
+                        <!-- Expiring Leases -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="color: #f39c12; margin-bottom: 1rem;">
+                                <i class="fas fa-exclamation-circle"></i> Expiring Leases
+                            </h4>
+                            <div id="expiringLeasesList">
+                                <div class="activity-item">
+                                    <div class="activity-content">
+                                        <div class="activity-title">No leases expiring soon</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Overdue Payments -->
+                        <div>
+                            <h4 style="color: #e74c3c; margin-bottom: 1rem;">
+                                <i class="fas fa-exclamation-triangle"></i> Overdue Payments
+                            </h4>
+                            <div id="overduePaymentsList">
+                                <div class="activity-item">
+                                    <div class="activity-content">
+                                        <div class="activity-title">No overdue payments</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Highlights -->
+            <div class="chart-container" style="margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 class="chart-title">Recent Properties</h3>
+                    <a href="pages/properties/list.html" class="btn btn-sm">View All</a>
+                </div>
+                <div class="properties-grid" id="recentProperties">
+                    <div class="property-card">
+                        <div class="spinner" style="margin: 2rem auto;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\auth.js"></script>
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\dashboard.js"></script>
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\property.js"></script>
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\utils.js"></script>
+    
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!requireAuth()) return;
+            
+            // Update user info
+            updateUserInfo();
+            
+            // Load recent properties
+            loadRecentProperties();
+            
+            // Setup dropdown menu
+            const dropdownBtn = document.querySelector('.dropdown button');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            if (dropdownBtn) {
+                dropdownBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function() {
+                    dropdownMenu.style.display = 'none';
+                });
+            }
+        });
+        
+        // Load recent properties
+        async function loadRecentProperties() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/properties/index.php?limit=4`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    renderPropertiesGrid(data.data.slice(0, 4), 'recentProperties');
+                }
+            } catch (error) {
+                console.error('Error loading recent properties:', error);
+            }
+        }
+    </script>
+</body>
+</html>

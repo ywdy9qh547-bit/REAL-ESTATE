@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance - RealEstatePro</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">RealEstatePro</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="leases.html">Leases</a></li>
+                <li><a href="payments.html">Payments</a></li>
+                <li><a href="maintenance.html" class="active">Maintenance</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="register.html" class="btn-register">Register</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Maintenance Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Maintenance Requests</h1>
+            <p>Track and manage property maintenance</p>
+        </div>
+    </section>
+
+    <!-- Maintenance Section -->
+    <section class="maintenance-section">
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Open Requests</h3>
+                        <p class="stat-number" id="openRequests">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>In Progress</h3>
+                        <p class="stat-number" id="inProgress">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Completed</h3>
+                        <p class="stat-number" id="completed">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Urgent</h3>
+                        <p class="stat-number" id="urgent">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Actions -->
+            <div class="actions-bar">
+                <div class="search-box">
+                    <input type="text" id="searchMaintenance" placeholder="Search requests...">
+                    <button class="btn-search"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="filter-box">
+                    <select id="maintenanceStatus">
+                        <option value="">All Status</option>
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <select id="maintenancePriority">
+                        <option value="">All Priority</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <button class="btn-primary" id="newRequestBtn">
+                    <i class="fas fa-plus"></i> New Request
+                </button>
+            </div>
+
+            <!-- Maintenance Requests -->
+            <div class="requests-grid" id="requestsGrid">
+                <!-- Requests will be loaded here via JavaScript -->
+                <div class="loading">Loading maintenance requests...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Request Modal -->
+    <div class="modal" id="newRequestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Maintenance Request</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="maintenanceForm">
+                    <div class="form-group">
+                        <label for="requestProperty">Property *</label>
+                        <select id="requestProperty" required>
+                            <option value="">Select Property</option>
+                            <!-- Properties will be populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestTitle">Title *</label>
+                        <input type="text" id="requestTitle" placeholder="E.g., Leaking faucet, Broken window" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestDescription">Description *</label>
+                        <textarea id="requestDescription" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="requestPriority">Priority *</label>
+                            <select id="requestPriority" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="requestCategory">Category</label>
+                            <select id="requestCategory">
+                                <option value="">Select Category</option>
+                                <option value="plumbing">Plumbing</option>
+                                <option value="electrical">Electrical</option>
+                                <option value="structural">Structural</option>
+                                <option value="appliance">Appliance</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestDate">Request Date</label>
+                        <input type="date" id="requestDate">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary close-modal">Cancel</button>
+                        <button type="submit" class="btn-primary">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RealEstatePro</h3>
+                    <p>Professional Real Estate Management System</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="properties.html">Properties</a></li>
+                        <li><a href="leases.html">Leases</a></li>
+                        <li><a href="payments.html">Payments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@realestatepro.com</p>
+                    <p>Phone: +255 123 456 789</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RealEstatePro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\auth.js"></script>
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\maintenance.js"></script>
+</body>
+</html>

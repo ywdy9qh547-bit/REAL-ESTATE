@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Real Estate Management System</title>
+    <link rel="stylesheet" href="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\CSS\style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h1 class="auth-title">Create Account</h1>
+                <p style="color: #7f8c8d; margin-top: 0.5rem;">Join our real estate management platform</p>
+            </div>
+            
+            <div id="error-message" class="alert alert-error" style="display: none;"></div>
+            <div id="success-message" class="alert alert-success" style="display: none;"></div>
+            
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" class="form-control" required>
+                        <small style="color: #7f8c8d;">At least 3 characters</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" class="form-control" required>
+                        <small style="color: #7f8c8d;">At least 8 characters with uppercase, lowercase and number</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password *</label>
+                        <input type="password" id="confirm_password" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user_type">Account Type *</label>
+                    <select id="user_type" class="form-control" required>
+                        <option value="">Select account type</option>
+                        <option value="tenant">Tenant</option>
+                        <option value="owner">Property Owner</option>
+                        <option value="agent">Agent</option>
+                    </select>
+                    <small style="color: #7f8c8d;">
+                        Tenants: Rent properties<br>
+                        Owners: List and manage properties<br>
+                        Agents: Manage properties for owners
+                    </small>
+                </div>
+                
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms" style="margin-left: 0.5rem;">
+                        I agree to the 
+                        <a href="#" style="color: #3498db;">Terms of Service</a> 
+                        and 
+                        <a href="#" style="color: #3498db;">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-block btn-success" style="margin-top: 1rem;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 2rem; color: #7f8c8d;">
+                Already have an account? 
+                <a href="login.html" style="color: #3498db; text-decoration: none; font-weight: 500;">Login here</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="C:\Users\WILLIAMSBURG\Desktop\NewProject\REAL ESTATE\JS\auth.js"></script>
+</body>
+</html>
